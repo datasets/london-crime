@@ -4,8 +4,8 @@ from dataflows import Flow, ResourceWrapper, PackageWrapper, load, dump_to_path,
 VIEWS = [{'name': 'london-crime-rate',
   'title': "London's recorded crime rate fell by about 40% between 1999 and 2016",
   'description': 'Recorded offences per 1,000 residents in the Metropolitan Police area, by '
-                 'financial year (1999 is 1999-00). 2016-17 is left out: its figures are about a '
-                 'sixth lower in every borough, which suggests a part year.',
+                 'financial year (1999 is 1999-00). 2016-17 is left out: its figures are a tenth to a '
+                 'fifth lower in every borough, which suggests a part year.',
   'resources': ['crime-rates'],
   'specType': 'vega-lite',
   'spec': {'width': 'container',
