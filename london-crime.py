@@ -1,9 +1,48 @@
 from dataflows import Flow, ResourceWrapper, PackageWrapper, load, dump_to_path, unpivot, delete_fields
 
+# Page chart; kept here so a re-run does not drop it. Update the description's figures if the data changes.
+VIEWS = [{'name': 'london-crime-rate',
+  'title': "London's recorded crime rate fell by about 40% between 1999 and 2016",
+  'description': 'Recorded offences per 1,000 residents in the Metropolitan Police area, by '
+                 'financial year (1999 is 1999-00). 2016-17 is left out: its figures are about a '
+                 'sixth lower in every borough, which suggests a part year.',
+  'resources': ['crime-rates'],
+  'specType': 'vega-lite',
+  'spec': {'width': 'container',
+           'height': 320,
+           'transform': [{'filter': "datum.Borough == 'Met Police Area'"},
+                         {'calculate': "toNumber(substring(datum.Year + '', 0, 4))", 'as': 'fy'},
+                         {'filter': 'datum.fy <= 2015'},
+                         {'calculate': 'toNumber(datum.Value)', 'as': 'rate'}],
+           'mark': {'type': 'line', 'color': '#111827'},
+           'encoding': {'x': {'field': 'fy',
+                              'type': 'quantitative',
+                              'axis': {'title': 'Financial year starting',
+                                       'format': 'd',
+                                       'tickCount': 8,
+                                       'grid': False},
+                              'scale': {'zero': False}},
+                        'y': {'field': 'rate',
+                              'type': 'quantitative',
+                              'scale': {'zero': True},
+                              'axis': {'title': 'Recorded offences per 1,000 residents'}},
+                        'tooltip': [{'field': 'fy',
+                                     'type': 'quantitative',
+                                     'format': 'd',
+                                     'title': 'Financial year starting'},
+                                    {'field': 'rate',
+                                     'type': 'quantitative',
+                                     'format': '.0f',
+                                     'title': 'Offences per 1,000 residents'}]}}}]
+
 
 def set_format_and_name_crime(package: PackageWrapper):
 
-    package.pkg.descriptor['title'] = 'London Recorded crime rates'
+    package.pkg.descriptor['title'] = 'London recorded crime by borough'
+    package.pkg.descriptor['description'] = (
+        "London's recorded crime rate fell by about 40% in 16 years, from about 140 offences per 1,000 people in 1999-00 to 85 in 2015-16. Recorded offences and rates per 1,000 residents for each London borough, inner and outer London and the Metropolitan Police area, by financial year, from the London Datastore."
+    )
+    package.pkg.descriptor['views'] = VIEWS
     package.pkg.descriptor['name'] = 'london-recorded-crime'
 
     package.pkg.descriptor['licenses'] = [{

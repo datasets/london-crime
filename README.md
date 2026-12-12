@@ -1,6 +1,8 @@
 <a className="gh-badge" href="https://datahub.io/core/london-crime"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-This dataset was scraped from [London data](https://data.london.gov.uk/) website.
+London's recorded crime rate fell by about 40% in 16 years, from about 140 offences per 1,000 people in 1999-00 to 85 in 2015-16. Recorded offences and rates per 1,000 residents for each London borough, inner and outer London and the Metropolitan Police area, by financial year, from the London Datastore.
+
+This dataset was scraped from the [London Datastore](https://data.london.gov.uk/).
 
 Numbers of recorded offences, and rates of offences per thousand population, by broad crime grouping, by financial year and borough.
       
