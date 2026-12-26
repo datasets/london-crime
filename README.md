@@ -4,6 +4,10 @@ London's recorded crime rate fell by about 40% in 16 years, from about 140 offen
 
 This dataset was scraped from the [London Datastore](https://data.london.gov.uk/).
 
+This is a fixed copy that ends with 2016-17 and is no longer updated: the London Datastore refuses automated downloads of the file. **Leave 2016-17 out of comparisons**: its figures are a tenth to a fifth lower than the year before in every borough, which suggests a part year. The City of London is not included, as it has its own police force.
+
+Each year is written as 31 December of its first half: 1999-12-31 is the financial year 1999-00.
+
 Numbers of recorded offences, and rates of offences per thousand population, by broad crime grouping, by financial year and borough.
       
 Rate is given as per thousand population, and are calculated using mid-year population from the first part of the financial year eg For Financial year 2008-09, mid-year estimates for 2008 are used.
