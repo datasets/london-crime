@@ -16,7 +16,7 @@ Offences: These are confirmed reports of crimes being committed. All data relate
 
 There were changes to the police recorded crime classifications from April 2012. Therefore caution should be used when comparing sub-groups of crime figures from 2012/13 with earlier years.
 
-Action Fraud have taken over the recording of fraud offences on behalf of individual police forces. This process began in April 2011 and was rolled out to all police forces by March 2013. Due to this change caution should be applied when comparing data over this transitional period and with earlier years.
+Action Fraud took over the recording of fraud offences from individual police forces between April 2011 and March 2013. Report Fraud replaced it in December 2025. Due to this change caution should be applied when comparing data over this transitional period and with earlier years.
 
 ## Data
 Dataset used for this scraping have been found on [Recorderd crime: Borugh Rates](https://data.london.gov.uk/dataset/recorded_crime_rates).
