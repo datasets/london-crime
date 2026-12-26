@@ -44,7 +44,7 @@ def set_format_and_name_crime(package: PackageWrapper):
         "London's recorded crime rate fell by about 40% in 16 years, from about 140 offences per 1,000 people in 1999-00 to 85 in 2015-16. Recorded offences and rates per 1,000 residents for each London borough, inner and outer London and the Metropolitan Police area, by financial year, from the London Datastore."
     )
     package.pkg.descriptor['views'] = VIEWS
-    package.pkg.descriptor['name'] = 'london-recorded-crime'
+    package.pkg.descriptor['name'] = 'london-crime'
 
     package.pkg.descriptor['licenses'] = [{
         "name": "OGL",
