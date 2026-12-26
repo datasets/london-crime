@@ -1,3 +1,4 @@
+import requests
 from dataflows import Flow, ResourceWrapper, PackageWrapper, load, dump_to_path, unpivot, delete_fields
 
 # Page chart; kept here so a re-run does not drop it. Update the description's figures if the data changes.
@@ -78,6 +79,10 @@ def remove_duplicates(rows):
 link = 'https://data.london.gov.uk/download/recorded_crime_rates/25f3c04c-898a-41c9-b911-93cac6df205f' \
        '/met-police-recorded-offences-rates-borough.xlsx'
 
+# dataflows poses as a browser unless it is given a session
+session = requests.Session()
+session.headers['User-Agent'] = 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'
+
 unpivot_fields = [
     {'name': 'All recorded offences 1999-00', 'keys': {'Year': '1999-12-31'}},
     {'name': 'All recorded offences 2000-01', 'keys': {'Year': '2000-12-31'}},
@@ -109,14 +114,16 @@ Flow(
          headers=[1, 2],
          fill_merged_cells=True,
          skip_rows=['', 3],
-         sheet=2),
+         sheet=2,
+         http_session=session),
     delete_fields(['Mid-year estimates 1999', 'Mid-year estimates 2000', 'Mid-year estimates 2001', 'Mid-year estimates 2002', 'Mid-year estimates 2003', 'Mid-year estimates 2004', 'Mid-year estimates 2005', 'Mid-year estimates 2006', 'Mid-year estimates 2007', 'Mid-year estimates 2008', 'Mid-year estimates 2009', 'Mid-year estimates 2010', 'Mid-year estimates 2011', 'Mid-year estimates 2012', 'Mid-year estimates 2013', 'Mid-year estimates 2014', 'Mid-year estimates 2015', 'Mid-year estimates 2016']),
     load(link,
          format="xlsx",
          headers=[1, 2],
          fill_merged_cells=True,
          skip_rows=['', 3],
-         sheet=3),
+         sheet=3,
+         http_session=session),
     delete_fields(['Violence Against the Person 1999-00', 'Violence Against the Person 2000-01', 'Violence Against the Person 2001-02', 'Violence Against the Person 2002-03', 'Violence Against the Person 2003-04', 'Violence Against the Person 2004-05', 'Violence Against the Person 2005-06', 'Violence Against the Person 2006-07', 'Violence Against the Person 2007-08', 'Violence Against the Person 2008-09', 'Violence Against the Person 2009-10', 'Violence Against the Person 2010-11', 'Violence Against the Person 2011-12', 'Violence Against the Person 2012-13', 'Violence Against the Person 2013-14', 'Violence Against the Person 2014-15', 'Violence Against the Person 2015-16', 'Violence Against the Person 2016-17',
                    'Sexual Offences 1999-00', 'Sexual Offences 2000-01', 'Sexual Offences 2001-02', 'Sexual Offences 2002-03', 'Sexual Offences 2003-04', 'Sexual Offences 2004-05', 'Sexual Offences 2005-06', 'Sexual Offences 2006-07', 'Sexual Offences 2007-08', 'Sexual Offences 2008-09', 'Sexual Offences 2009-10', 'Sexual Offences 2010-11', 'Sexual Offences 2011-12', 'Sexual Offences 2012-13', 'Sexual Offences 2013-14', 'Sexual Offences 2014-15', 'Sexual Offences 2015-16', 'Sexual Offences 2016-17',
                    'Robbery 1999-00', 'Robbery 2000-01', 'Robbery 2001-02', 'Robbery 2002-03', 'Robbery 2003-04', 'Robbery 2004-05', 'Robbery 2005-06', 'Robbery 2006-07', 'Robbery 2007-08', 'Robbery 2008-09', 'Robbery 2009-10', 'Robbery 2010-11', 'Robbery 2011-12', 'Robbery 2012-13', 'Robbery 2013-14', 'Robbery 2014-15', 'Robbery 2015-16', 'Robbery 2016-17',
