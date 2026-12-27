@@ -8,13 +8,11 @@ This is a fixed copy that ends with 2016-17 and is no longer updated: the London
 
 Each year is written as 31 December of its first half: 1999-12-31 is the financial year 1999-00.
 
-Numbers of recorded offences, and rates of offences per thousand population, by broad crime grouping, by financial year and borough.
+All recorded offences added together, and the rate per 1,000 people, for each borough and financial year.
       
 Rate is given as per thousand population, and are calculated using mid-year population from the first part of the financial year eg For Financial year 2008-09, mid-year estimates for 2008 are used.
 
 Offences: These are confirmed reports of crimes being committed. All data relates to "notifiable offences" - which are designated categories of crimes that all police forces in England and Wales are required to report to the Home Office Crime rates are not available for Heathrow due to no population figures
-
-There were changes to the police recorded crime classifications from April 2012. Therefore caution should be used when comparing sub-groups of crime figures from 2012/13 with earlier years.
 
 Action Fraud took over the recording of fraud offences from individual police forces between April 2011 and March 2013. Report Fraud replaced it in December 2025. Due to this change caution should be applied when comparing data over this transitional period and with earlier years.
 
